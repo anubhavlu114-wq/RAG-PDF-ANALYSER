@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Line icons. Their colour and thickness are set by .icon in style.css. -->
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M12 19V5.5M5.5 12 12 5.5l6.5 6.5" /></symbol>
+  <symbol id="stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor" /></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2" /><path d="M15.5 4.5h-9a2 2 0 0 0-2 2v9" /></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11" /></symbol>
+  <symbol id="retry" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3l2.2 2.2M19.5 4.4v4.5H15" /></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M4.5 7h15M10 4h4M6.5 7l.8 11.6A1.5 1.5 0 0 0 8.8 20h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7M10.2 11v5M13.8 11v5" /></symbol>
+  <symbol id="open" viewBox="0 0 24 24"><path d="M13.5 4.5h6v6M19.5 4.5 11 13M17.5 14v4a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V8A1.5 1.5 0 0 1 6 6.5h4" /></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></symbol>
+
+  <!-- A sheet of paper with the kind of file on it -->
+  <symbol id="pdf" viewBox="0 0 34 40">
+    <path d="M6 1h16l9 9v26a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3z" fill="var(--tile)" stroke="var(--tile-edge)" />
+    <path d="M22 1v6a3 3 0 0 0 3 3h6z" fill="var(--tile-edge)" />
+    <rect y="19" width="26" height="13" rx="2.5" fill="#c2371f" />
+    <text x="13" y="28.6" fill="#fff" font-size="9" font-weight="800" text-anchor="middle">PDF</text>
+  </symbol>
+  <symbol id="docx" viewBox="0 0 34 40">
+    <path d="M6 1h16l9 9v26a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3z" fill="var(--tile)" stroke="var(--tile-edge)" />
+    <path d="M22 1v6a3 3 0 0 0 3 3h6z" fill="var(--tile-edge)" />
+    <rect y="19" width="26" height="13" rx="2.5" fill="#2459b3" />
+    <text x="13" y="28.6" fill="#fff" font-size="9" font-weight="800" text-anchor="middle">DOC</text>
+  </symbol>
+</svg>

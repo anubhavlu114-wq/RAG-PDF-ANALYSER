@@ -127,7 +127,7 @@ def handbook(page):
 
 
 def test_first_visit_says_what_to_do_and_where_files_go(page):
-    expect(page.get_by_role("heading", name="Ask questions about a document")).to_be_visible()
+    expect(page.get_by_role("heading", name="Ask a question.")).to_be_visible()
     expect(page.get_by_text("Files stay on this computer.")).to_be_visible()
     expect(page.get_by_text("sends the matching passages and the chat so far to the AI service")).to_be_visible()
     expect(question_box(page)).to_be_hidden()
@@ -295,6 +295,30 @@ def test_opened_passage_scrolls_into_view(handbook, llm):
 
     expect(answer.get_by_text("The roses are watered every Tuesday.")).to_be_in_viewport(ratio=1)
     expect(answer.get_by_role("link", name="Open page 2 in the PDF")).to_be_in_viewport(ratio=1)
+
+
+def test_wide_window_shows_the_best_passage_beside_the_answer(handbook, llm):
+    page = handbook
+    page.set_viewport_size({"width": 1536, "height": 730})
+    llm.replies = [["Every Tuesday."], ["When does the library close?"], ["At nine."]]
+
+    ask(page, "When are the roses watered?")
+
+    first = turn(page, "When are the roses watered?")
+    roses = first.get_by_text("The roses are watered every Tuesday.")
+    expect(roses).to_be_in_viewport(ratio=1)
+    expect(first.get_by_role("button", name="Page 2")).to_have_attribute("aria-expanded", "true")
+    answer = first.locator(".sheet").bounding_box()
+    assert roses.bounding_box()["x"] >= answer["x"] + answer["width"]
+
+    ask(page, "When does the library close?")  # only the newest answer keeps its passage open
+    second = turn(page, "When does the library close?")
+    expect(second.locator("blockquote").first).to_be_visible()
+    expect(roses).to_be_hidden()
+
+    page.reload()
+    expect(second.locator("blockquote").first).to_be_visible()
+    expect(roses).to_be_hidden()
 
 
 def test_word_passages_are_numbered(page, llm):
@@ -610,7 +634,7 @@ def test_removing_a_document(handbook, llm, library):
 
     page.get_by_role("button", name="Remove recipes.pdf").click()
     page.get_by_role("dialog").get_by_role("button", name="Remove").click()
-    expect(page.get_by_role("heading", name="Ask questions about a document")).to_be_visible()
+    expect(page.get_by_role("heading", name="Ask a question.")).to_be_visible()
 
 
 def test_removing_a_document_while_it_is_being_asked(handbook, llm, pause):
@@ -623,7 +647,7 @@ def test_removing_a_document_while_it_is_being_asked(handbook, llm, pause):
     page.get_by_role("button", name="Remove handbook.pdf").click()
     page.get_by_role("dialog").get_by_role("button", name="Remove").click()
 
-    expect(page.get_by_role("heading", name="Ask questions about a document")).to_be_visible()
+    expect(page.get_by_role("heading", name="Ask a question.")).to_be_visible()
     halfway.set()
     page.wait_for_timeout(300)
     assert "roses" not in page.evaluate("JSON.stringify(localStorage)")
@@ -639,7 +663,7 @@ def test_chats_of_documents_that_no_longer_exist_are_deleted(handbook, llm, libr
 
     page.reload()
 
-    expect(page.get_by_role("heading", name="Ask questions about a document")).to_be_visible()
+    expect(page.get_by_role("heading", name="Ask a question.")).to_be_visible()
     assert page.evaluate("Object.keys(localStorage)") == ["someone-elses"]
 
 
@@ -686,6 +710,59 @@ def test_narrow_window_puts_documents_above_the_chat(handbook):
     assert documents(page).bounding_box()["y"] < page.get_by_role("main").bounding_box()["y"]
     expect(question_box(page)).to_be_in_viewport()
     expect(page.get_by_role("button", name="Add document")).to_be_in_viewport()
+
+
+def test_open_document_stays_in_sight_when_others_are_added(page):
+    page.set_viewport_size({"width": 400, "height": 800})
+    add(page, ("Minutes of the first meeting.pdf", HANDBOOK))
+    expect(documents(page)).to_contain_text("3 pages")
+
+    later = ["Minutes of the second meeting.pdf", "Minutes of the third meeting.pdf", "Minutes of the fourth meeting.pdf"]
+    add(page, *[(name, HANDBOOK) for name in later])  # the first of these opens, and the others are listed before it
+
+    expect(documents(page).get_by_role("listitem")).to_have_count(4)
+    expect(page.get_by_role("heading", name="Minutes of the second meeting.pdf")).to_be_visible()
+    expect(documents(page).locator("[aria-current]")).to_be_in_viewport(ratio=1)
+
+
+def test_nothing_moves_when_less_motion_is_asked_for(browser, site, llm, pause):
+    page = browser.new_page(reduced_motion="reduce")
+    moving = lambda: page.evaluate("document.getAnimations().map((animation) => animation.animationName ?? animation.id)")
+    page.goto(site.url)
+    expect(page.get_by_role("heading", name="Ask a question.")).to_be_visible()
+    assert moving() == []
+
+    add(page, ("handbook.pdf", HANDBOOK), ("recipes.pdf", pdf("Boil the rice for twelve minutes.")))
+    expect(documents(page)).to_contain_text("1 page")
+    open_document(page, "recipes.pdf")
+    open_document(page, "handbook.pdf")
+    wait_until_ready(page)
+    assert moving() == []
+
+    halfway = pause()
+    llm.replies = [[halfway, "Every Tuesday."]]
+    ask(page, "When are the roses watered?")
+    expect(page.get_by_role("main")).to_contain_text("Writing the answer…")
+    assert moving() == []
+
+    halfway.set()
+    page.get_by_role("button", name="Page 2").click()
+    expect(page.get_by_text("The roses are watered every Tuesday.")).to_be_visible()
+    assert moving() == []
+    page.close()
+
+
+def test_passages_can_be_read_in_high_contrast_mode(handbook, llm):
+    """Windows replaces the colours there, and highlighted text became black on black."""
+    page = handbook
+    page.emulate_media(forced_colors="active")
+    llm.replies = [["Every Tuesday."]]
+    ask(page, "When are the roses watered?")
+    page.get_by_role("button", name="Page 2").click()
+
+    passage = page.get_by_text("The roses are watered every Tuesday.")
+    colours = "(mark) => [getComputedStyle(mark).color, getComputedStyle(mark).backgroundColor]"
+    assert passage.evaluate(colours) == ["rgb(0, 0, 0)", "rgb(255, 255, 0)"]
 
 
 def test_full_storage_is_reported_and_the_chat_goes_on(handbook, llm):

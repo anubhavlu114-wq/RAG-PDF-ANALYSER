@@ -77,41 +77,57 @@ def get_chroma_vector_store(chunks):
     return vector_store
 
 
-def ask_question(q, vector_store, llm, chat_history):
-    print("⏳ AI aapke sawal ka jawab dhoondh raha hai, thoda wait karein...")
-    try:
-        # 1. Agar chat history hai, toh purane context ko dhyan mein rakhte hue sawal ko standalone banana
-        if chat_history:
-            rephrase_prompt = ChatPromptTemplate.from_messages([
-                ("system", "Given a chat history and the latest user question which might reference context in the chat history, formulate a standalone question which can be understood without the chat history. Do NOT answer the question, just reformulate it if needed and otherwise return it as is."),
-                MessagesPlaceholder("chat_history"),
-                ("human", "{input}"),
-            ])
-            rephrase_chain = rephrase_prompt | llm | StrOutputParser()
-            query_to_search = rephrase_chain.invoke({"input": q, "chat_history": chat_history})
-        else:
-            query_to_search = q
+# Neeche ke teen functions web version (server.py) bhi use karta hai
 
-        # 2. Vector DB se relevant chunks retrieve karna
-        retriever = vector_store.as_retriever(search_type='similarity', search_kwargs={'k': 5})
-        docs = retriever.invoke(query_to_search)
-        context_text = "\n\n".join(doc.page_content for doc in docs)
+def get_llm():
+    return ChatOpenAI(
+        model='gpt-4o-mini',
+        temperature=0,
+        api_key=os.getenv("YANTRA_API_KEY"),
+        base_url=os.getenv("YANTRA_BASE_URL"),
+        max_retries=0,
+        timeout=20
+    )
 
-        # 3. LLM ko context aur history ke sath final prompt bhejna
-        qa_prompt = ChatPromptTemplate.from_messages([
-            ("system", "Use the following pieces of retrieved context to answer the question. If you don't know the answer, say that you don't know.\n\nContext: {context}"),
+
+def find_passages(q, vector_store, llm, chat_history):
+    # 1. Agar chat history hai, toh purane context ko dhyan mein rakhte hue sawal ko standalone banana
+    if chat_history:
+        rephrase_prompt = ChatPromptTemplate.from_messages([
+            ("system", "Given a chat history and the latest user question which might reference context in the chat history, formulate a standalone question which can be understood without the chat history. Do NOT answer the question, just reformulate it if needed and otherwise return it as is."),
             MessagesPlaceholder("chat_history"),
             ("human", "{input}"),
         ])
-        
-        qa_chain = qa_prompt | llm | StrOutputParser()
-        answer = qa_chain.invoke({
-            "context": context_text,
-            "chat_history": chat_history,
-            "input": q
-        })
-        
-        return answer
+        rephrase_chain = rephrase_prompt | llm | StrOutputParser()
+        query_to_search = rephrase_chain.invoke({"input": q, "chat_history": chat_history})
+    else:
+        query_to_search = q
+
+    # 2. Vector DB se relevant chunks retrieve karna
+    retriever = vector_store.as_retriever(search_type='similarity', search_kwargs={'k': 5})
+    return retriever.invoke(query_to_search)
+
+
+def build_qa_prompt(q, docs, chat_history):
+    qa_prompt = ChatPromptTemplate.from_messages([
+        ("system", "Use the following pieces of retrieved context to answer the question. If you don't know the answer, say that you don't know.\n\nContext: {context}"),
+        MessagesPlaceholder("chat_history"),
+        ("human", "{input}"),
+    ])
+    return qa_prompt.invoke({
+        "context": "\n\n".join(doc.page_content for doc in docs),
+        "chat_history": chat_history,
+        "input": q
+    })
+
+
+def ask_question(q, vector_store, llm, chat_history):
+    print("⏳ AI aapke sawal ka jawab dhoondh raha hai, thoda wait karein...")
+    try:
+        docs = find_passages(q, vector_store, llm, chat_history)
+
+        # 3. LLM ko context aur history ke sath final prompt bhejna
+        return (llm | StrOutputParser()).invoke(build_qa_prompt(q, docs, chat_history))
     except Exception as e:
         return f"⚠️ Error aaya: {e}"
 
@@ -134,14 +150,7 @@ if __name__ == "__main__":
         vector_store = get_chroma_vector_store(chunks)
 
         # Yantra AI LLM setup
-        llm = ChatOpenAI(
-            model='gpt-4o-mini',
-            temperature=0,
-            api_key=os.getenv("YANTRA_API_KEY"),
-            base_url=os.getenv("YANTRA_BASE_URL"),
-            max_retries=0,
-            timeout=20
-        )
+        llm = get_llm()
 
         # Chat history list
         chat_history = []

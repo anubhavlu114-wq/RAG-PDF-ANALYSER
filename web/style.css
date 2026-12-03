@@ -1,0 +1,696 @@
+/* Blue is for actions and amber for places in the document, like page flags on paper.
+   Sans-serif is the app and the AI. Serif is the document's own words. */
+
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#ffffff, #161b24);
+  --desk: light-dark(#eef1f6, #0f131a);
+  --hover: light-dark(#e2e7f0, #222a38);
+  --ink: light-dark(#18202e, #e3e8f1);
+  --ink-soft: light-dark(#56617a, #9ca7bb);
+  --line: light-dark(#d3d9e4, #2c3545);
+  --edge: light-dark(#7f8ba3, #66738d);
+  --tint: light-dark(#e3ebf9, #22304a);
+  --blue: light-dark(#1f57b8, #8fb6ff);
+  --blue-strong: light-dark(#17458f, #b3cdff);
+  --on-blue: light-dark(#ffffff, #0b1730);
+  --flag: light-dark(#ffd45c, #e6b84a);
+  --flag-strong: light-dark(#f5bd26, #ffd778);
+  --on-flag: #2f2200;
+  --slip: light-dark(#fff6dc, #2b2618);
+  --bad: light-dark(#b42318, #ffb3a9);
+  --on-bad: light-dark(#ffffff, #3c0d08);
+  --bad-tint: light-dark(#fdeceb, #3c1f1d);
+  --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --serif: "Sitka Text", "Iowan Old Style", Palatino, Georgia, "Noto Serif", serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: 18rem minmax(0, 1fr);
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.55 var(--sans);
+}
+
+h1,
+h2,
+h3,
+p,
+blockquote {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.aside {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+/* Buttons. Transparent borders show up in Windows' high contrast themes, where backgrounds disappear. */
+
+.button {
+  flex: none;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 0.9375rem/1.2 var(--sans);
+  cursor: pointer;
+  transition: background-color 120ms;
+}
+
+.button:hover {
+  background: var(--hover);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.button.primary {
+  border-color: transparent;
+  background: var(--blue);
+  color: var(--on-blue);
+}
+
+.button.primary:enabled:hover {
+  background: var(--blue-strong);
+}
+
+.button.danger {
+  border-color: transparent;
+  background: var(--bad);
+  color: var(--on-bad);
+}
+
+.button.danger:hover {
+  filter: brightness(0.9);
+}
+
+.button.quiet {
+  min-height: 2rem;
+  padding: 0 0.6rem;
+  border-color: transparent;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.button.quiet:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.skip {
+  position: absolute;
+  z-index: 1;
+  top: 0.5rem;
+  left: 0.5rem;
+}
+
+.skip:not(:focus) {
+  clip-path: inset(50%);
+}
+
+/* Left column */
+
+.library {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 0.75rem;
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+  background: var(--desk);
+}
+
+.library h2 {
+  padding: 0.2rem 0.5rem;
+  font-size: 1.0625rem;
+}
+
+.refusals {
+  color: var(--bad);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.refusals p {
+  padding: 0.25rem 0.5rem;
+}
+
+.documents {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.document {
+  position: relative;
+  display: flex;
+  align-items: start;
+  border-radius: 8px;
+}
+
+.document:hover {
+  background: var(--hover);
+}
+
+.document:has([aria-current]) {
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.document-open {
+  flex: 1;
+  min-width: 0;
+  padding: 0.55rem 0.25rem 0.6rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.document-name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+[aria-current] .document-name {
+  font-weight: 600;
+}
+
+.document-state {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.document[data-status="failed"] .document-state {
+  color: var(--bad);
+}
+
+.document-remove {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0.25rem 0.25rem 0 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.document-remove:hover {
+  background: var(--bad-tint);
+  color: var(--bad);
+}
+
+.document-remove svg {
+  width: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.document progress {
+  position: absolute;
+  inset: auto 0.75rem 0.2rem;
+  width: auto;
+  height: 3px;
+  appearance: none;
+  border: 0;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.document progress::-webkit-progress-bar {
+  background: var(--line);
+}
+
+.document progress::-webkit-progress-value {
+  background: var(--blue);
+  transition: width 300ms;
+}
+
+.document progress::-moz-progress-bar {
+  background: var(--blue);
+}
+
+/* Right column. Text stays in a readable width in the middle of it. */
+
+.chat {
+  --gutter: max(1.5rem, (100% - 46rem) / 2);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.notice {
+  padding: 0.7rem 1.5rem;
+  background: var(--bad-tint);
+  color: var(--bad);
+  font-weight: 600;
+}
+
+.welcome {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  max-width: 33rem;
+  margin: auto;
+  padding: 2rem 1.5rem 12vh;
+}
+
+.welcome h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.welcome .button {
+  margin-block: 0.5rem;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.5rem 1rem 0.5rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.chat-header h1 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.0625rem;
+}
+
+.chat-header p {
+  flex: none;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.chat-header .button {
+  margin-left: auto;
+}
+
+.turns {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1.5rem var(--gutter) 2rem;
+}
+
+.turns:focus-visible {
+  outline-offset: -3px;
+}
+
+.placeholder {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.turn + .turn {
+  margin-top: 2.5rem;
+}
+
+.turn h2 {
+  width: fit-content;
+  max-width: 85%;
+  margin-left: auto;
+  padding: 0.6rem 0.95rem;
+  border-radius: 14px 14px 3px 14px;
+  background: var(--tint);
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.turn-status {
+  margin-top: 1.1rem;
+  color: var(--ink-soft);
+}
+
+.turn[data-state="failed"] .turn-status {
+  padding: 0.65rem 0.95rem;
+  border-radius: 8px;
+  background: var(--bad-tint);
+  color: var(--bad);
+}
+
+.turn-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0 -0.6rem;
+}
+
+.turn-buttons .retry {
+  margin-left: 0.6rem;
+}
+
+[data-busy] .retry {
+  visibility: hidden; /* one answer at a time */
+}
+
+/* Answers */
+
+.answer:not(:empty) {
+  margin-top: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.answer :is(p, ul, ol, pre, blockquote, table, hr) {
+  margin: 0 0 0.85rem;
+}
+
+.answer > :last-child {
+  margin-bottom: 0;
+}
+
+.answer :is(h3, h4, h5, h6) {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+.answer > :first-child {
+  margin-top: 0;
+}
+
+.answer :is(ul, ol) {
+  padding-left: 1.6rem;
+}
+
+.answer li + li,
+.answer li > :is(ul, ol) {
+  margin-top: 0.3rem;
+}
+
+.answer li > :is(p, ul, ol):last-child {
+  margin-bottom: 0;
+}
+
+.answer code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--desk);
+  font: 0.875em var(--mono);
+}
+
+.answer pre {
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: var(--desk);
+}
+
+.answer pre code {
+  padding: 0;
+  background: none;
+}
+
+.answer blockquote {
+  padding-left: 1rem;
+  border-left: 3px solid var(--line);
+}
+
+.answer table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.answer :is(th, td) {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.answer hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.answer a,
+.slip a {
+  color: var(--blue);
+}
+
+/* A caret where the next words will appear */
+[data-state="running"] .answer > :last-child::after {
+  content: "";
+  display: inline-block;
+  width: 0.45em;
+  height: 1em;
+  margin-left: 0.2em;
+  vertical-align: -0.12em;
+  border-radius: 1px;
+  background: var(--blue);
+  animation: blink 1s steps(2, jump-none) infinite;
+}
+
+@keyframes blink {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Passages: page flags, and the slip of paper that the open one is stuck to */
+
+.passages {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.6rem 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.passages h3 {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.flag {
+  min-height: 2rem;
+  padding: 0 1rem 0 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 3px 999px 999px 3px;
+  background: var(--flag);
+  color: var(--on-flag);
+  font: 600 0.8125rem/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 120ms;
+}
+
+.flag:hover,
+.flag[aria-expanded="true"] {
+  background: var(--flag-strong);
+}
+
+.flag[aria-expanded="true"] {
+  border-color: var(--on-flag);
+}
+
+.slip {
+  grid-column: 1 / -1;
+  padding: 1rem 1.25rem;
+  border-radius: 3px 12px 12px;
+  background: var(--slip);
+  font: 1rem/1.6 var(--serif);
+  overflow-wrap: anywhere;
+}
+
+.slip blockquote + blockquote {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid color-mix(in srgb, var(--flag-strong) 55%, transparent);
+}
+
+.slip a {
+  display: inline-block;
+  margin-top: 0.85rem;
+  font: 600 0.875rem var(--sans);
+}
+
+/* The box to ask in */
+
+.ask {
+  display: flex;
+  align-items: end;
+  gap: 0.6rem;
+  padding: 0.75rem var(--gutter) 1.25rem;
+}
+
+.ask textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  max-height: 35dvh;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+  resize: none;
+  field-sizing: content;
+}
+
+.ask textarea:focus-visible {
+  outline-offset: -1px;
+}
+
+.ask textarea::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}
+
+.ask .button {
+  min-width: 5rem;
+  min-height: 2.75rem;
+  border-radius: 10px;
+}
+
+/* On top of everything */
+
+.drop {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--desk) 85%, transparent);
+  pointer-events: none;
+}
+
+.drop p {
+  padding: 2rem 3.5rem;
+  border: 3px dashed var(--blue);
+  border-radius: 16px;
+  background: var(--paper);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+dialog {
+  max-width: 27rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.3);
+}
+
+dialog::backdrop {
+  background: rgb(10 15 25 / 0.5);
+}
+
+dialog h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}
+
+.dialog-buttons {
+  display: flex;
+  justify-content: end;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+/* Narrow windows: the documents go above the chat */
+
+@media (max-width: 44rem) {
+  body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .library {
+    max-height: 34dvh;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .chat {
+    --gutter: 1rem;
+  }
+
+  .chat-header {
+    padding-left: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

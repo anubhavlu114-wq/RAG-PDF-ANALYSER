@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PDF Assistant</title>
+    <link rel="icon" href="favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <button type="button" id="skip" class="button skip">Skip to the question box</button>
+
+    <aside class="library">
+      <h2 id="documents-title">Documents</h2>
+      <button type="button" id="add" class="button">+ Add document</button>
+      <input type="file" id="files" accept=".pdf,.docx" multiple hidden />
+      <div id="refusals" class="refusals" role="alert"></div>
+      <ul id="documents" class="documents" aria-labelledby="documents-title"></ul>
+    </aside>
+
+    <main class="chat">
+      <p id="notice" class="notice" role="alert" hidden></p>
+
+      <section id="welcome" class="welcome" hidden>
+        <h1>Ask questions about a document</h1>
+        <p>Add a PDF or Word file to start. You can also drop files anywhere on this page.</p>
+        <button type="button" id="choose" class="button primary">Choose a file</button>
+        <p class="aside">
+          Files stay on this computer. Each question sends the matching passages and the chat so far to the AI service.
+        </p>
+      </section>
+
+      <header id="chat-header" class="chat-header" hidden>
+        <h1 id="title"></h1>
+        <p id="detail"></p>
+        <button type="button" id="clear" class="button quiet">Clear chat</button>
+      </header>
+      <section id="turns" class="turns" aria-label="Chat" tabindex="0" hidden></section>
+      <form id="ask" class="ask" hidden>
+        <label id="question-label" for="question" class="visually-hidden"></label>
+        <textarea id="question" rows="1"></textarea>
+        <button type="submit" id="send" class="button primary">Send</button>
+        <button type="button" id="stop" class="button" hidden>Stop</button>
+      </form>
+      <p id="announcer" class="visually-hidden" role="status"></p>
+    </main>
+
+    <div id="drop" class="drop" hidden><p>Drop to add</p></div>
+
+    <dialog id="confirm" aria-labelledby="confirm-title">
+      <form method="dialog">
+        <h2 id="confirm-title"></h2>
+        <p id="confirm-text"></p>
+        <div class="dialog-buttons">
+          <button value="cancel" class="button">Cancel</button>
+          <button value="confirm" id="confirm-action" class="button danger"></button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+-r requirements.txt
+
+pytest==9.2.0
+httpx2==2.17.0            # used by FastAPI's test client and the AI client's errors
+playwright==1.65.3        # drives Chrome
+reportlab==5.1.3          # makes sample PDFs

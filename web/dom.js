@@ -5,14 +5,14 @@ export function el(tag, properties = {}, ...children) {
   return element;
 }
 
-/** A cross drawn with lines, for buttons that close or remove something. */
-export function crossIcon() {
+/** One of the pictures in icons.svg. It is hidden from screen readers, so there has to be text or a label as well. */
+export function icon(name, className = "icon") {
   const namespace = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(namespace, "svg");
-  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("class", className);
   svg.setAttribute("aria-hidden", "true");
-  const path = document.createElementNS(namespace, "path");
-  path.setAttribute("d", "M4 4l8 8M12 4l-8 8");
-  svg.append(path);
+  const use = document.createElementNS(namespace, "use");
+  use.setAttribute("href", `icons.svg#${name}`);
+  svg.append(use);
   return svg;
 }

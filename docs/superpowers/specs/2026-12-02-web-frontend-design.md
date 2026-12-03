@@ -1,7 +1,7 @@
 # Web frontend for the PDF assistant: design
 
 Date: 2026-12-02
-Status: approved on 2026-12-02
+Status: approved on 2026-12-02. The look was redone on 2026-12-03, with animations.
 
 ## Goal
 
@@ -26,18 +26,20 @@ It is for one person on their own computer. The terminal version (`python projec
 - Enter sends and Shift+Enter adds a line. Pressing Enter to confirm a word in an input method, as when typing Hindi, doesn't send.
 - While you wait, the page says "Searching the document…", then "Writing the answer…", then shows the text as it arrives. Stop ends the answer and the request to the AI service, and keeps what was written so far.
 - Answers are formatted: bold, lists, tables, code and links.
-- Under a finished answer there is a button for each page the passages came from, best match first. It opens the passage text and, for a PDF, a link to the file at that page. DOCX passages are numbered instead.
+- Under a finished answer there is a button for each page the passages came from, best match first. It opens the passage text and, for a PDF, a link to the file at that page. DOCX passages are numbered instead. In a wide window there is room beside the answer, so there the best match opens by itself.
 - Each answer can be copied. "Clear chat" asks first, then deletes the chat.
 - An empty chat says that questions about the content work best, and that naming a section by number often misses (see "Known weakness").
 - Before the first document is added, the page says that files stay on this computer, and that each question sends the matching passages and the chat so far to the AI service.
 
 ### Look
 
-- Light or dark, following the system setting. It uses fonts already on the computer, so nothing is downloaded and the page opens offline.
-- The AI's words are in a sans-serif font and words quoted from the document are in a serif font, so the two are easy to tell apart.
-- Blue marks actions. Amber marks page buttons, like page flags on paper.
-- In a narrow window the document list moves above the chat.
-- Everything works from the keyboard, and state changes are announced to screen readers.
+- The page is a reading room. Documents stand on a green shelf, and the open one is joined to the desk beside it like a folder tab. Questions are green bubbles and answers are sheets of paper.
+- Light or dark, following the system setting. The two fonts come with the page, so it opens offline and asks no other site for anything.
+- The app's and the AI's words are in a sans-serif font and the document's own words are in a serif font, so the two are easy to tell apart.
+- Green marks actions. Amber is only for places in the document: page flags that hang from under an answer, and a highlighter.
+- In a narrow window the document list moves above the chat. From about 1,470 pixels, passages appear beside their answer instead of under it.
+- Movement shows what is going on. The tab glides to the document that was opened, and a light passes over the page while it is indexed. A sent question flies up from the box, and a highlighter goes over lines of text until the answer starts. Then the flags drop out from under the sheet and the passage is highlighted. The page stands still if the system asks for less motion.
+- Everything works from the keyboard and in Windows' high contrast themes, and state changes are announced to screen readers.
 
 Text is in English.
 
@@ -56,8 +58,9 @@ Text is in English.
 | `web/answer.js` | Turns an answer into safe, formatted HTML. |
 | `web/api.js` | All calls to `server.py`. |
 | `web/store.js` | Saves and loads chats in the browser. |
-| `web/dom.js` | Two small helpers for creating elements. |
-| `web/vendor/` | Local copies of two small libraries: marked (Markdown) and DOMPurify (HTML cleaning). |
+| `web/dom.js` | Two small helpers, for creating elements and for showing icons. |
+| `web/icons.svg` | All icons. |
+| `web/vendor/` | Local copies of two small libraries, marked (Markdown) and DOMPurify (HTML cleaning), and of the two fonts. |
 | `tests/` | Automated tests. |
 
 There is no build step and no Node.
@@ -143,7 +146,7 @@ PDFs that open without a password but restrict printing or copying must work. Th
 
 - **Terminal version:** tests record what `ask_question` does now, before it is edited, and must still pass afterwards.
 - **`documents.py` and `server.py`:** tests use stand-ins for the embedding model and the AI, so they are quick and need no key or internet. They cover every row of the table above that those files handle, separate indexes per document, restarts, and removing a file while it is being indexed.
-- **The page:** one test runs the full flow in Chrome: add, index, ask, follow up, open a passage, reload, stop, fail and retry, clear, remove.
+- **The page:** tests use it in Chrome the way a person would: add, index, ask, follow up, open a passage, reload, stop, fail and retry, clear, remove. They also cover wide and narrow windows, reduced motion and high contrast.
 - **By hand:** the real embedding model, then a local imitation of the AI service that stalls, drops the connection and rejects the key. The final check against the real Yantra service needs a `.env` with a working key.
 
 ## Not in this version

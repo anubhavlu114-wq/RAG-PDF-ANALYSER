@@ -12,44 +12,91 @@
     <button type="button" id="skip" class="button skip">Skip to the question box</button>
 
     <aside class="library">
-      <h2 id="documents-title">Documents</h2>
-      <button type="button" id="add" class="button">+ Add document</button>
+      <p class="brand"><img src="favicon.svg" alt="" width="38" height="38" /> PDF Assistant</p>
+      <button type="button" id="add" class="button add">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#plus" /></svg> Add document
+      </button>
       <input type="file" id="files" accept=".pdf,.docx" multiple hidden />
       <div id="refusals" class="refusals" role="alert"></div>
+      <h2 id="documents-title">Documents</h2>
       <ul id="documents" class="documents" aria-labelledby="documents-title"></ul>
+      <p class="no-documents">The files you add are listed here.</p>
     </aside>
 
     <main class="chat">
       <p id="notice" class="notice" role="alert" hidden></p>
 
       <section id="welcome" class="welcome" hidden>
-        <h1>Ask questions about a document</h1>
-        <p>Add a PDF or Word file to start. You can also drop files anywhere on this page.</p>
-        <button type="button" id="choose" class="button primary">Choose a file</button>
-        <p class="aside">
-          Files stay on this computer. Each question sends the matching passages and the chat so far to the AI service.
-        </p>
+        <div class="welcome-text">
+          <h1><span>Ask a question.</span> <span class="underlined">See the page it came from.</span></h1>
+          <p>Add a document, ask about it in your own words, and check every answer against the text behind it.</p>
+          <div class="dropzone">
+            <button type="button" id="choose" class="button primary">Choose a file</button>
+            <p>or drop files anywhere on this page</p>
+            <p class="aside">PDF or Word (.docx), up to 50 MB each</p>
+          </div>
+          <p class="aside privacy">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#lock" /></svg>
+            <span>
+              Files stay on this computer. Each question sends the matching passages and the chat so far to the AI service.
+            </span>
+          </p>
+        </div>
+
+        <!-- A picture of what the app does: a question, its answer and the line in the document behind it -->
+        <div class="scene" aria-hidden="true">
+          <div class="scene-document">
+            <div class="scene-page back"></div>
+            <span class="scene-flag">Page 7</span>
+            <div class="scene-page">
+              <p class="scene-title">Rental agreement</p>
+              <div class="lines"></div>
+              <p>The tenant may end this agreement by giving the owner <mark>thirty days’ written notice</mark>.</p>
+              <div class="lines"></div>
+            </div>
+          </div>
+          <p class="scene-question">How much notice do I have to give?</p>
+          <p class="scene-answer">Thirty days, in writing.</p>
+        </div>
       </section>
 
       <header id="chat-header" class="chat-header" hidden>
-        <h1 id="title"></h1>
-        <p id="detail"></p>
-        <button type="button" id="clear" class="button quiet">Clear chat</button>
+        <svg class="tile" aria-hidden="true"><use id="kind" /></svg>
+        <div>
+          <h1 id="title"></h1>
+          <p id="detail"></p>
+        </div>
+        <button type="button" id="clear" class="button quiet">
+          <svg class="icon" aria-hidden="true"><use href="icons.svg#trash" /></svg> Clear chat
+        </button>
       </header>
       <section id="turns" class="turns" aria-label="Chat" tabindex="0" hidden></section>
       <form id="ask" class="ask" hidden>
-        <label id="question-label" for="question" class="visually-hidden"></label>
-        <textarea id="question" rows="1"></textarea>
-        <button type="submit" id="send" class="button primary">Send</button>
-        <button type="button" id="stop" class="button" hidden>Stop</button>
+        <div class="ask-box">
+          <label id="question-label" for="question" class="visually-hidden"></label>
+          <textarea id="question" rows="1" placeholder="Ask about this document…"></textarea>
+          <button type="submit" id="send" class="round" aria-label="Send" title="Send">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#send" /></svg>
+          </button>
+          <button type="button" id="stop" class="round" aria-label="Stop" title="Stop" hidden>
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#stop" /></svg>
+          </button>
+        </div>
+        <p class="ask-hint"><kbd>Enter</kbd> sends. <kbd>Shift</kbd> + <kbd>Enter</kbd> adds a line.</p>
       </form>
       <p id="announcer" class="visually-hidden" role="status"></p>
     </main>
 
-    <div id="drop" class="drop" hidden><p>Drop to add</p></div>
+    <div id="drop" class="drop" hidden>
+      <div>
+        <div class="page-art"></div>
+        <p>Drop to add</p>
+      </div>
+    </div>
 
     <dialog id="confirm" aria-labelledby="confirm-title">
       <form method="dialog">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#trash" /></svg>
         <h2 id="confirm-title"></h2>
         <p id="confirm-text"></p>
         <div class="dialog-buttons">

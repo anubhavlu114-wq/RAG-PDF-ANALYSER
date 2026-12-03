@@ -1,29 +1,94 @@
-/* Blue is for actions and amber for places in the document, like page flags on paper.
+/* The look is a reading room. Documents stand on a green shelf, and the open one is joined to the desk like a folder tab.
+   Answers are sheets of paper. Amber is only used for places in the document, like page flags and a highlighter.
    Sans-serif is the app and the AI. Serif is the document's own words. */
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url(vendor/fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");
+  font-weight: 400 900;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url(vendor/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2) format("woff2");
+  font-weight: 400 900;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url(vendor/fonts/schibsted-grotesk-latin-wght-italic.woff2) format("woff2");
+  font-weight: 400 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: Literata;
+  src: url(vendor/fonts/literata-latin-wght-normal.woff2) format("woff2");
+  font-weight: 200 900;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Literata;
+  src: url(vendor/fonts/literata-latin-ext-wght-normal.woff2) format("woff2");
+  font-weight: 200 900;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0;
+}
 
 :root {
   color-scheme: light dark;
-  --paper: light-dark(#ffffff, #161b24);
-  --desk: light-dark(#eef1f6, #0f131a);
-  --hover: light-dark(#e2e7f0, #222a38);
-  --ink: light-dark(#18202e, #e3e8f1);
-  --ink-soft: light-dark(#56617a, #9ca7bb);
-  --line: light-dark(#d3d9e4, #2c3545);
-  --edge: light-dark(#7f8ba3, #66738d);
-  --tint: light-dark(#e3ebf9, #22304a);
-  --blue: light-dark(#1f57b8, #8fb6ff);
-  --blue-strong: light-dark(#17458f, #b3cdff);
-  --on-blue: light-dark(#ffffff, #0b1730);
-  --flag: light-dark(#ffd45c, #e6b84a);
-  --flag-strong: light-dark(#f5bd26, #ffd778);
-  --on-flag: #2f2200;
-  --slip: light-dark(#fff6dc, #2b2618);
-  --bad: light-dark(#b42318, #ffb3a9);
+
+  /* The room */
+  --wall: light-dark(#0f382d, #0a2119);
+  --wall-lit: light-dark(#1f5e4c, #1b4a3b);
+  --on-wall: #eff7f2;
+  --on-wall-soft: #b5cfc4;
+  --desk: light-dark(#ebf0eb, #0e1613);
+  --lamp: light-dark(#fff7dc, #ffe3a01f);
+
+  /* Paper and ink */
+  --sheet: light-dark(#ffffff, #19241f);
+  --ink: light-dark(#14201c, #e7efea);
+  --ink-soft: light-dark(#51615a, #a3b6ad);
+  --line: light-dark(#d7dfd9, #2c3c36);
+  --edge: light-dark(#7a8a82, #71877d);
+  --tint: light-dark(#e0ebe5, #24352f);
+  --shadow: 0 1px 2px light-dark(#0a1e1610, #00000040), 0 14px 34px -18px light-dark(#0a1e1659, #000000b3);
+
+  /* Actions */
+  --green: light-dark(#17604e, #7fd6b5);
+  --green-strong: light-dark(#0e4537, #a8e8d2);
+  --on-green: light-dark(#ffffff, #05241a);
+  --bubble: light-dark(#17503f, #1f5f4c);
+
+  /* Places in the document */
+  --flag: light-dark(#ffc933, #f3be3c);
+  --flag-strong: light-dark(#f7b500, #ffd469);
+  --on-flag: #2a1d00;
+  --marker: light-dark(#ffe391, #f3be3c3d);
+  --slip: light-dark(#ffffff, #231e15);
+  --wet: light-dark(#ffd65c, #f3be3c8c);
+  --underline: light-dark(#ffc933, #f3be3c99);
+
+  /* Problems */
+  --bad: light-dark(#b3261e, #ffb4aa);
+  --bad-strong: light-dark(#8f1b15, #ffcfc8);
   --on-bad: light-dark(#ffffff, #3c0d08);
-  --bad-tint: light-dark(#fdeceb, #3c1f1d);
-  --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
-  --serif: "Sitka Text", "Iowan Old Style", Palatino, Georgia, "Noto Serif", serif;
+  --bad-tint: light-dark(#fdebe9, #3a1e1b);
+
+  /* A picture of a page stays light in the dark, as paper under a lamp does */
+  --page: light-dark(#ffffff, #e4ebe4);
+  --page-line: light-dark(#dfe6e1, #c3cfc7);
+  --on-page: #1b2823;
+
+  --sans: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+  --serif: Literata, Georgia, "Noto Serif", serif;
   --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --spring: cubic-bezier(0.3, 1.45, 0.45, 1);
 }
 
 *,
@@ -40,8 +105,8 @@ body {
   margin: 0;
   height: 100dvh;
   display: grid;
-  grid-template-columns: 18rem minmax(0, 1fr);
-  background: var(--paper);
+  grid-template-columns: 19rem minmax(0, 1fr);
+  background: radial-gradient(60rem 40rem at 0 0, var(--wall-lit), var(--wall)) fixed;
   color: var(--ink);
   font: 1rem/1.55 var(--sans);
 }
@@ -49,13 +114,14 @@ body {
 h1,
 h2,
 h3,
+h4,
 p,
 blockquote {
   margin: 0;
 }
 
 :focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--focus, var(--green));
   outline-offset: 2px;
 }
 
@@ -70,26 +136,64 @@ blockquote {
 
 .aside {
   color: var(--ink-soft);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
+}
+
+.icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tile {
+  --tile: light-dark(#ffffff, #e9efe9);
+  --tile-edge: light-dark(#c9d4cd, #b4c2ba);
+  flex: none;
+  width: 2.125rem;
+  height: 2.5rem;
+  font-family: var(--sans);
 }
 
 /* Buttons. Transparent borders show up in Windows' high contrast themes, where backgrounds disappear. */
 
 .button {
   flex: none;
-  min-height: 2.5rem;
-  padding: 0 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
   border: 1px solid var(--edge);
-  border-radius: 8px;
-  background: var(--paper);
+  border-radius: 12px;
+  background: var(--sheet);
   color: var(--ink);
   font: 600 0.9375rem/1.2 var(--sans);
   cursor: pointer;
-  transition: background-color 120ms;
+  transition:
+    background-color 160ms,
+    color 160ms,
+    box-shadow 160ms,
+    scale 160ms var(--ease);
+}
+
+.button .icon {
+  transition: rotate 350ms var(--spring);
 }
 
 .button:hover {
-  background: var(--hover);
+  background: var(--tint);
+}
+
+.button:active,
+.round:active,
+.flag:active {
+  scale: 0.96;
 }
 
 .button:disabled {
@@ -99,12 +203,13 @@ blockquote {
 
 .button.primary {
   border-color: transparent;
-  background: var(--blue);
-  color: var(--on-blue);
+  background: var(--green);
+  color: var(--on-green);
+  box-shadow: 0 10px 24px -12px var(--green);
 }
 
-.button.primary:enabled:hover {
-  background: var(--blue-strong);
+.button.primary:hover {
+  background: var(--green-strong);
 }
 
 .button.danger {
@@ -114,21 +219,36 @@ blockquote {
 }
 
 .button.danger:hover {
-  filter: brightness(0.9);
+  background: var(--bad-strong);
 }
 
 .button.quiet {
-  min-height: 2rem;
-  padding: 0 0.6rem;
+  min-height: 2.25rem;
+  padding: 0 0.7rem;
   border-color: transparent;
+  border-radius: 10px;
   background: none;
   color: var(--ink-soft);
   font-size: 0.875rem;
 }
 
+.button.quiet .icon {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
 .button.quiet:hover {
-  background: var(--hover);
+  background: var(--tint);
   color: var(--ink);
+}
+
+.retry {
+  min-height: 2.5rem;
+  padding: 0 0.9rem;
+}
+
+.retry:hover .icon {
+  rotate: 180deg;
 }
 
 .skip {
@@ -142,68 +262,177 @@ blockquote {
   clip-path: inset(50%);
 }
 
-/* Left column */
+/* The shelf */
 
 .library {
+  --focus: var(--flag);
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  padding: 1rem 0.75rem;
-  overflow-y: auto;
-  border-right: 1px solid var(--line);
-  background: var(--desk);
+  min-height: 0;
+  padding: 1.25rem 0 0 0.875rem;
+  color: var(--on-wall);
+}
+
+.library > * {
+  margin-right: 0.875rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0 0.25rem 1.25rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.add {
+  border-color: transparent;
+  background: light-dark(#ffffff, #e4ede7);
+  color: #12382d;
+}
+
+.add:hover {
+  background: light-dark(#e6f1eb, #ffffff);
+}
+
+.add:hover .icon {
+  rotate: 90deg;
 }
 
 .library h2 {
-  padding: 0.2rem 0.5rem;
-  font-size: 1.0625rem;
+  padding: 1.5rem 0.25rem 0;
+  color: var(--on-wall-soft);
+  font-size: 0.8125rem;
+  font-weight: 600;
 }
 
 .refusals {
-  color: var(--bad);
   font-size: 0.875rem;
   overflow-wrap: anywhere;
 }
 
 .refusals p {
-  padding: 0.25rem 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  background: var(--bad-tint);
+  color: var(--bad);
+  animation: rise 300ms var(--ease) backwards;
 }
 
 .documents {
-  display: grid;
-  gap: 2px;
+  --corner: 16px;
+  flex: 0 1 auto;
+  min-height: 0;
   margin: 0;
-  padding: 0;
+  padding: var(--corner) 0;
+  overflow: hidden auto;
   list-style: none;
+  isolation: isolate; /* the tab glides behind the names */
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff40 transparent;
+}
+
+.no-documents {
+  display: none;
+  margin-top: 0.75rem;
+  padding: 1.1rem 1rem;
+  border: 1.5px dashed color-mix(in srgb, var(--on-wall-soft) 45%, transparent);
+  border-radius: 14px;
+  color: var(--on-wall-soft);
+  font-size: 0.875rem;
+}
+
+.documents:empty + .no-documents {
+  display: block;
+}
+
+.documents:empty {
+  display: none;
 }
 
 .document {
   position: relative;
   display: flex;
   align-items: start;
-  border-radius: 8px;
+  animation: shelve 450ms var(--ease) backwards;
 }
 
-.document:hover {
-  background: var(--hover);
+.document,
+.document-state {
+  transition: color 200ms;
 }
 
-.document:has([aria-current]) {
-  background: var(--paper);
-  box-shadow: 0 0 0 1px var(--line);
+.document:nth-child(2) {
+  animation-delay: 50ms;
+}
+
+.document:nth-child(3) {
+  animation-delay: 100ms;
+}
+
+.document:nth-child(n + 4) {
+  animation-delay: 150ms;
+}
+
+/* The tab that joins the open document to the desk, and the two hollow corners where they meet */
+.document::before,
+.document::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+
+.document:hover::before {
+  right: 0.875rem;
+  border-radius: 14px;
+  background: #ffffff14;
+}
+
+.document:has([aria-current])::before {
+  right: 0;
+  border-radius: 14px 0 0 14px;
+  background: var(--desk);
+}
+
+.document:has([aria-current])::after {
+  left: auto;
+  width: var(--corner);
+  margin-block: calc(-1 * var(--corner));
+  background:
+    radial-gradient(circle at 0 0, transparent calc(var(--corner) - 0.5px), var(--desk) var(--corner)) top / 100% var(--corner) no-repeat,
+    radial-gradient(circle at 0 100%, transparent calc(var(--corner) - 0.5px), var(--desk) var(--corner)) bottom / 100% var(--corner) no-repeat;
 }
 
 .document-open {
   flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
   min-width: 0;
-  padding: 0.55rem 0.25rem 0.6rem 0.75rem;
+  padding: 0.75rem 0 0.75rem 0.75rem;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: 14px;
   background: none;
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
+}
+
+.document-open .tile {
+  transition: rotate 350ms var(--spring);
+}
+
+.document-open:hover .tile {
+  rotate: -5deg;
+}
+
+.document-text {
+  min-width: 0;
 }
 
 .document-name {
@@ -213,23 +442,36 @@ blockquote {
   -webkit-line-clamp: 2;
   overflow-wrap: anywhere;
   font-size: 0.9375rem;
-  line-height: 1.35;
-}
-
-[aria-current] .document-name {
-  font-weight: 600;
+  font-weight: 500;
+  line-height: 1.3;
 }
 
 .document-state {
   display: block;
   margin-top: 0.15rem;
-  color: var(--ink-soft);
+  color: var(--on-wall-soft);
   font-size: 0.8125rem;
-  line-height: 1.4;
-  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
 }
 
 .document[data-status="failed"] .document-state {
+  color: #ffc4bc;
+}
+
+.document:has([aria-current]) {
+  --focus: var(--green);
+  color: var(--ink);
+}
+
+[aria-current] .document-name {
+  font-weight: 700;
+}
+
+[aria-current] .document-state {
+  color: var(--ink-soft);
+}
+
+.document[data-status="failed"] [aria-current] .document-state {
   color: var(--bad);
 }
 
@@ -239,109 +481,373 @@ blockquote {
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
-  margin: 0.25rem 0.25rem 0 0;
+  margin: 0.4rem 1.25rem 0 0.15rem;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: 10px;
   background: none;
-  color: var(--ink-soft);
+  color: inherit;
+  opacity: 0.65;
   cursor: pointer;
+  transition:
+    background-color 160ms,
+    opacity 160ms;
 }
 
-.document-remove:hover {
+.document-remove .icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  transition: rotate 350ms var(--spring);
+}
+
+.document-remove:hover,
+.document-remove:focus-visible {
   background: var(--bad-tint);
   color: var(--bad);
+  opacity: 1;
 }
 
-.document-remove svg {
-  width: 1rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
+.document-remove:hover .icon {
+  rotate: 90deg;
 }
 
 .document progress {
   position: absolute;
-  inset: auto 0.75rem 0.2rem;
+  inset: auto 2rem 0.3rem 3.7rem;
   width: auto;
-  height: 3px;
+  height: 4px;
   appearance: none;
   border: 0;
   border-radius: 2px;
   overflow: hidden;
-  background: var(--line);
+  background: #8aa39866;
 }
 
 .document progress::-webkit-progress-bar {
-  background: var(--line);
+  background: none;
 }
 
 .document progress::-webkit-progress-value {
-  background: var(--blue);
-  transition: width 300ms;
+  border-radius: 2px;
+  background: var(--flag);
+  transition: width 700ms var(--ease);
 }
 
 .document progress::-moz-progress-bar {
-  background: var(--blue);
+  background: var(--flag);
 }
 
-/* Right column. Text stays in a readable width in the middle of it. */
+/* The desk. Text stays in a readable width in the middle of it. */
 
 .chat {
-  --gutter: max(1.5rem, (100% - 46rem) / 2);
+  --column: 46rem;
+  --left: max(1.5rem, (100cqi - var(--column)) / 2);
+  container: chat / inline-size;
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   min-width: 0;
   min-height: 0;
+  margin: 0.625rem 0.625rem 0.625rem 0;
+  border-radius: 22px;
+  overflow: clip;
+  background: var(--desk);
+  animation: desk 500ms var(--ease) backwards;
+}
+
+/* The lamp over the desk, which is switched on as the page opens */
+.chat::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 30rem;
+  background: radial-gradient(46rem 100% at 50% 0, var(--lamp), transparent);
+  animation: appear 1.4s 300ms ease-out backwards;
 }
 
 .notice {
-  padding: 0.7rem 1.5rem;
+  display: flex;
+  margin: 0.75rem 0.75rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
   background: var(--bad-tint);
   color: var(--bad);
   font-weight: 600;
+  animation: rise 300ms var(--ease) backwards;
 }
 
+/* A picture of a page, used when there is nothing else to show */
+
+.page-art {
+  position: relative;
+  width: 7.5rem;
+  height: 9.5rem;
+  border-radius: 8px;
+  background: var(--page);
+  box-shadow: var(--shadow);
+}
+
+.page-art::before,
+.page-art-read {
+  --bar: linear-gradient(var(--bar-color, var(--page-line)) 0 0);
+  content: "";
+  position: absolute;
+  inset: 1.25rem 1.1rem;
+  background:
+    var(--bar) 0 0 / 55% 8px,
+    var(--bar) 0 20% / 100% 6px,
+    var(--bar) 0 36% / 92% 6px,
+    var(--bar) 0 52% / 100% 6px,
+    var(--bar) 0 68% / 84% 6px,
+    var(--bar) 0 84% / 100% 6px,
+    var(--bar) 0 100% / 60% 6px;
+  background-repeat: no-repeat;
+}
+
+.page-art-read {
+  --bar-color: var(--flag);
+  clip-path: inset(0 0 calc(100% - var(--progress, 0%)) 0);
+  transition: clip-path 700ms var(--ease);
+}
+
+/* Before the first document */
+
 .welcome {
-  display: grid;
-  justify-items: start;
-  gap: 1rem;
-  max-width: 33rem;
-  margin: auto;
-  padding: 2rem 1.5rem 12vh;
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem 4.5rem;
+  min-height: 0;
+  padding: 2rem;
+  overflow: hidden auto;
+}
+
+.welcome-text {
+  flex: 0 1 29rem;
+}
+
+.welcome-text > * {
+  animation: rise 600ms var(--ease) backwards;
+}
+
+.welcome-text > :nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.welcome-text > :nth-child(3) {
+  animation-delay: 160ms;
+}
+
+.welcome-text > :nth-child(4) {
+  animation-delay: 240ms;
 }
 
 .welcome h1 {
-  font-size: 1.75rem;
-  line-height: 1.2;
+  font-size: clamp(2rem, 1.4rem + 2.2cqi, 3.125rem);
+  font-weight: 750;
+  line-height: 1.06;
+  letter-spacing: -0.032em;
   text-wrap: balance;
 }
 
-.welcome .button {
-  margin-block: 0.5rem;
+.welcome h1 span:first-child {
+  display: block;
 }
+
+.underlined {
+  background: linear-gradient(var(--underline) 0 0) 0 88% / 100% 0.34em no-repeat;
+  animation: underline 900ms 700ms var(--ease) backwards;
+}
+
+.welcome h1 + p {
+  margin-top: 1.1rem;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+}
+
+.dropzone {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  margin-top: 1.75rem;
+  padding: 1.6rem 1.25rem 1.35rem;
+  border: 2px dashed color-mix(in srgb, var(--green) 45%, transparent);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--sheet) 70%, transparent);
+  text-align: center;
+  transition:
+    border-color 200ms,
+    background-color 200ms;
+}
+
+.dropzone:hover {
+  border-color: var(--green);
+  background: var(--sheet);
+}
+
+.dropzone .button {
+  min-height: 3rem;
+  margin-bottom: 0.5rem;
+  padding: 0 1.75rem;
+  font-size: 1rem;
+}
+
+.privacy {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.privacy .icon {
+  margin-top: 0.1rem;
+}
+
+.scene {
+  flex: none;
+  position: relative;
+  width: 27rem;
+  height: 27rem;
+  color: var(--on-page);
+  font-family: var(--serif);
+  user-select: none;
+}
+
+.scene-document {
+  position: absolute;
+  inset: 0 5rem 4rem 2.25rem;
+  rotate: -3deg;
+  animation:
+    settle 900ms 150ms var(--ease) backwards,
+    float 6s 1.5s ease-in-out infinite alternate;
+}
+
+.scene-page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: 2rem 1.9rem;
+  border-radius: 12px;
+  background: var(--page);
+  box-shadow: var(--shadow);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.scene-page.back {
+  rotate: 7deg;
+  translate: 0.9rem 0.6rem;
+  background: color-mix(in srgb, var(--page) 88%, #1d5646);
+  animation: fan 900ms 350ms var(--ease) backwards;
+}
+
+.scene-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.lines {
+  --bar: linear-gradient(var(--page-line) 0 0);
+  height: 3.4rem;
+  margin: 0.9rem 0;
+  background:
+    var(--bar) 0 0 / 100% 7px,
+    var(--bar) 0 50% / 94% 7px,
+    var(--bar) 0 100% / 68% 7px;
+  background-repeat: no-repeat;
+}
+
+.scene mark {
+  padding-block: 0.15em;
+  background: linear-gradient(var(--flag) 0 0) 0 0 / 100% 100% no-repeat;
+  color: inherit;
+  animation: sweep 900ms 1100ms ease-in-out backwards;
+}
+
+.scene-flag {
+  position: absolute;
+  top: 12.1rem;
+  right: -4.4rem;
+  padding: 0.5rem 0.95rem 0.5rem 1.1rem;
+  border-radius: 0 10px 10px 0;
+  background: var(--flag);
+  font: 700 0.875rem/1.2 var(--sans);
+  animation: pull 500ms 2000ms var(--spring) backwards;
+}
+
+.scene-question,
+.scene-answer {
+  position: absolute;
+  padding: 0.8rem 1.15rem;
+  font-family: var(--sans);
+  font-size: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.scene-question {
+  bottom: 4.1rem;
+  left: 0;
+  border-radius: 18px 18px 18px 5px;
+  background: var(--bubble);
+  color: #ffffff;
+  font-weight: 500;
+  animation:
+    pop 450ms 600ms var(--spring) backwards,
+    float 5s 2s ease-in-out infinite alternate-reverse;
+}
+
+.scene-answer {
+  right: 0;
+  bottom: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px 18px 5px 18px;
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 700;
+  animation:
+    pop 450ms 2300ms var(--spring) backwards,
+    float 7s 3s ease-in-out infinite alternate;
+}
+
+/* The picture still fits beside the text in a smaller window */
+@container chat (max-width: 64rem) {
+  .welcome {
+    column-gap: 2.5rem;
+  }
+
+  .scene {
+    zoom: 0.85;
+  }
+}
+
+/* The open document */
 
 .chat-header {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  min-height: 3.5rem;
-  padding: 0.5rem 1rem 0.5rem 1.5rem;
-  border-bottom: 1px solid var(--line);
+  gap: 0.9rem;
+  padding: 0.9rem 1rem 0.65rem 1.5rem;
+}
+
+.chat-header div {
+  min-width: 0;
 }
 
 .chat-header h1 {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 1.0625rem;
+  font: 650 1.1875rem/1.3 var(--serif);
+  letter-spacing: -0.01em;
 }
 
 .chat-header p {
-  flex: none;
   color: var(--ink-soft);
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
 }
 
 .chat-header .button {
@@ -351,17 +857,146 @@ blockquote {
 .turns {
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
-  padding: 1.5rem var(--gutter) 2rem;
+  padding: 1.25rem 1.5rem 2.5rem var(--left);
+  scroll-padding-block: 1.25rem 2.25rem;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--edge) 55%, transparent) transparent;
+  mask: linear-gradient(transparent, #000 1.25rem, #000 calc(100% - 2rem), transparent);
+  transition: padding-left 400ms var(--ease);
 }
 
 .turns:focus-visible {
-  outline-offset: -3px;
+  border-radius: 14px;
+  outline-offset: -4px;
 }
 
 .placeholder {
   display: grid;
-  gap: 0.4rem;
+  justify-items: center;
+  gap: 0.5rem;
+  max-width: var(--column);
+  margin-top: max(0.5rem, 6cqi - 2rem);
+  text-align: center;
+}
+
+.placeholder > * {
+  animation: rise 500ms var(--ease) backwards;
+}
+
+.placeholder > :nth-child(n + 2) {
+  animation-delay: 80ms;
+}
+
+.placeholder > :nth-child(n + 3) {
+  animation-delay: 160ms;
+}
+
+.placeholder .page-art {
+  margin-bottom: 1.1rem;
+  rotate: -3deg;
+}
+
+.placeholder cite {
+  font-family: var(--serif);
+  font-style: normal;
+}
+
+.placeholder .lead {
+  max-width: 32rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* While a document is read, a light passes over the page */
+.indexing .page-art::after {
+  content: "";
+  position: absolute;
+  inset: 0 -0.75rem auto;
+  height: 2.25rem;
+  border-bottom: 2px solid var(--flag-strong);
+  background: linear-gradient(transparent, color-mix(in srgb, var(--flag) 45%, transparent));
+  animation: scan 2.4s ease-in-out infinite alternate;
+}
+
+/* A page that is ready has a highlighted line and a flag */
+.ready .page-art-read {
+  clip-path: inset(30% 0 46% 0);
+}
+
+.ready .page-art::after {
+  content: "";
+  position: absolute;
+  top: 2.9rem;
+  left: 100%;
+  width: 1.6rem;
+  height: 1.5rem;
+  border-radius: 0 6px 6px 0;
+  background: var(--flag);
+  transform-origin: left;
+  animation: grow 450ms 500ms var(--spring) backwards;
+}
+
+.failed .page-art {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.failed .lead {
+  color: var(--bad);
+}
+
+.tips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: 0.75rem;
+  width: 100%;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.tips li {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--sheet) 75%, transparent);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.tips .aside {
+  margin-top: 0.2rem;
+  font-weight: 400;
+}
+
+.tips .icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0.3rem;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--green);
+  stroke-width: 2.6;
+}
+
+.tips .cross .icon {
+  background: var(--bad-tint);
+  color: var(--bad);
+}
+
+/* Questions and answers */
+
+.turn {
+  max-width: var(--column);
+  animation: rise 400ms var(--ease) backwards;
 }
 
 .turn + .turn {
@@ -372,45 +1007,114 @@ blockquote {
   width: fit-content;
   max-width: 85%;
   margin-left: auto;
-  padding: 0.6rem 0.95rem;
-  border-radius: 14px 14px 3px 14px;
-  background: var(--tint);
+  padding: 0.7rem 1.1rem;
+  border-radius: 20px 20px 5px 20px;
+  background: var(--bubble);
+  color: #ffffff;
   font-size: 1rem;
   font-weight: 500;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
+.turn.new h2 {
+  transform-origin: 100% 100%;
+  animation: send 450ms var(--spring) backwards;
+}
+
+.sheet {
+  position: relative;
+  z-index: 1;
+  margin-top: 1rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 5px 20px 20px 20px;
+  background: var(--sheet);
+  box-shadow: var(--shadow);
+}
+
+.turn.new .sheet {
+  animation: rise 450ms 120ms var(--ease) backwards;
+}
+
 .turn-status {
-  margin-top: 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
   color: var(--ink-soft);
 }
 
-.turn[data-state="failed"] .turn-status {
-  padding: 0.65rem 0.95rem;
-  border-radius: 8px;
-  background: var(--bad-tint);
+.turn-status p {
+  flex: 1 1 0;
+  min-width: min(16rem, 100%);
+  text-wrap: pretty;
+}
+
+.answer:not(:empty) + .turn-status {
+  margin-top: 0.9rem;
+}
+
+.turn[data-state="failed"] .turn-status p {
   color: var(--bad);
+  font-weight: 600;
 }
 
-.turn-buttons {
+.turn[data-state="failed"] .sheet {
+  border-color: color-mix(in srgb, var(--bad) 45%, transparent);
+  background: var(--bad-tint);
+}
+
+/* While the answer is awaited: lines of text with a highlighter going over them */
+[data-state="running"] .answer:empty {
+  position: relative;
+  height: 4.5rem;
+  margin-bottom: 0.6rem;
+}
+
+[data-state="running"] .answer:empty::before,
+[data-state="running"] .answer:empty::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-position:
+    0 0,
+    0 1.5rem,
+    0 3rem;
+  background-repeat: no-repeat;
+}
+
+[data-state="running"] .answer:empty::before {
+  --bar: linear-gradient(var(--wet) 0 0);
+  background-image: var(--bar), var(--bar), var(--bar);
+  animation: search 2.6s ease-in-out infinite;
+}
+
+[data-state="running"] .answer:empty::after {
+  --bar: linear-gradient(color-mix(in srgb, var(--ink) 30%, transparent) 0 0);
+  top: 0.4rem;
+  background-image: var(--bar), var(--bar), var(--bar);
+  background-size:
+    94% 0.4rem,
+    100% 0.4rem,
+    62% 0.4rem;
+}
+
+.turn-after {
   display: flex;
-  gap: 0.5rem;
-  margin: 0.75rem 0 0 -0.6rem;
+  flex-wrap: wrap;
+  align-items: start;
 }
 
-.turn-buttons .retry {
-  margin-left: 0.6rem;
+.copy {
+  margin: 0.4rem 0.25rem 0 auto;
 }
 
 [data-busy] .retry {
   visibility: hidden; /* one answer at a time */
 }
 
-/* Answers */
-
-.answer:not(:empty) {
-  margin-top: 1.1rem;
+.answer {
   overflow-wrap: anywhere;
 }
 
@@ -424,8 +1128,10 @@ blockquote {
 
 .answer :is(h3, h4, h5, h6) {
   margin: 1.5rem 0 0.5rem;
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
+  font-weight: 700;
   line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
 .answer > :first-child {
@@ -434,6 +1140,12 @@ blockquote {
 
 .answer :is(ul, ol) {
   padding-left: 1.6rem;
+}
+
+.answer li::marker {
+  color: var(--green);
+  font-weight: 700;
+  font-variant-numeric: proportional-nums;
 }
 
 .answer li + li,
@@ -447,15 +1159,15 @@ blockquote {
 
 .answer code {
   padding: 0.1em 0.35em;
-  border-radius: 4px;
+  border-radius: 5px;
   background: var(--desk);
   font: 0.875em var(--mono);
 }
 
 .answer pre {
-  padding: 0.85rem 1rem;
+  padding: 0.9rem 1.1rem;
   overflow-x: auto;
-  border-radius: 8px;
+  border-radius: 12px;
   background: var(--desk);
 }
 
@@ -472,14 +1184,27 @@ blockquote {
 .answer table {
   display: block;
   overflow-x: auto;
-  border-collapse: collapse;
+  border-spacing: 0;
 }
 
 .answer :is(th, td) {
-  padding: 0.4rem 0.75rem;
-  border: 1px solid var(--line);
+  padding: 0.5rem 0.9rem;
+  border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
+}
+
+.answer th {
+  background: var(--tint);
+  font-weight: 600;
+}
+
+.answer th:first-child {
+  border-top-left-radius: 10px;
+}
+
+.answer th:last-child {
+  border-top-right-radius: 10px;
 }
 
 .answer hr {
@@ -487,102 +1212,223 @@ blockquote {
   border-top: 1px solid var(--line);
 }
 
-.answer a,
-.slip a {
-  color: var(--blue);
+.answer a {
+  color: var(--green);
 }
 
-/* A caret where the next words will appear */
-[data-state="running"] .answer > :last-child::after {
+/* A caret where the next words will appear: at the end of the last paragraph, heading or list item */
+[data-state="running"] .answer :is(p, li, h3, h4, h5, h6):last-child:not(:has(p, ul, ol), .answer :has(+ *) *)::after {
   content: "";
   display: inline-block;
-  width: 0.45em;
-  height: 1em;
+  width: 0.5em;
+  height: 1.05em;
   margin-left: 0.2em;
-  vertical-align: -0.12em;
-  border-radius: 1px;
-  background: var(--blue);
-  animation: blink 1s steps(2, jump-none) infinite;
+  vertical-align: -0.15em;
+  border-radius: 2px;
+  background: var(--green);
+  animation: blink 700ms ease-in-out infinite alternate;
 }
 
-@keyframes blink {
-  to {
-    opacity: 0;
-  }
-}
-
-/* Passages: page flags, and the slip of paper that the open one is stuck to */
+/* Page flags hang from under the sheet. The open one shows its passages. */
 
 .passages {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: baseline;
-  gap: 0.6rem 0.75rem;
-  margin-top: 1.25rem;
+  display: flex;
+  align-items: start;
+  gap: 0.75rem;
+  min-width: 0;
+  margin-left: 1.25rem;
 }
 
 .passages h3 {
+  padding-top: 0.6rem;
   color: var(--ink-soft);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .flags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  align-items: start;
+  gap: 0 0.4rem;
+  min-height: 2.75rem;
 }
 
 .flag {
-  min-height: 2rem;
-  padding: 0 1rem 0 0.75rem;
+  padding: 0.65rem 0.85rem;
   border: 1px solid transparent;
-  border-radius: 3px 999px 999px 3px;
-  background: var(--flag);
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(#00000024, transparent 0.5rem) var(--flag);
   color: var(--on-flag);
-  font: 600 0.8125rem/1 var(--sans);
+  font: 700 0.8125rem/1.2 var(--sans);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-  transition: background-color 120ms;
+  transition:
+    padding 260ms var(--spring),
+    background-color 160ms;
+  animation: drop 480ms var(--spring) backwards;
+}
+
+.flag:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.flag:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.flag:nth-child(4) {
+  animation-delay: 210ms;
+}
+
+.flag:nth-child(5) {
+  animation-delay: 280ms;
 }
 
 .flag:hover,
 .flag[aria-expanded="true"] {
-  background: var(--flag-strong);
-}
-
-.flag[aria-expanded="true"] {
-  border-color: var(--on-flag);
+  padding-top: 1.05rem;
+  background-color: var(--flag-strong);
 }
 
 .slip {
-  grid-column: 1 / -1;
-  padding: 1rem 1.25rem;
-  border-radius: 3px 12px 12px;
+  flex: 1 0 100%;
+  margin-top: 0.75rem;
+  padding: 1.1rem 1.5rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--flag) 45%, transparent);
+  border-radius: 16px;
   background: var(--slip);
-  font: 1rem/1.6 var(--serif);
+  box-shadow: var(--shadow);
   overflow-wrap: anywhere;
+  animation: unfold 420ms var(--ease) backwards;
 }
 
-.slip blockquote + blockquote {
-  margin-top: 0.85rem;
-  padding-top: 0.85rem;
-  border-top: 1px solid color-mix(in srgb, var(--flag-strong) 55%, transparent);
+.slip h4 {
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.slip blockquote {
+  margin-top: 0.6rem;
+  font: 1rem/1.8 var(--serif);
+}
+
+.slip mark {
+  padding-block: 0.06em;
+  background: linear-gradient(var(--marker) 0 0) 0 0 / 100% 100% no-repeat;
+  color: var(--ink);
+  animation: sweep 1400ms 200ms ease-in-out backwards;
 }
 
 .slip a {
-  display: inline-block;
-  margin-top: 0.85rem;
-  font: 600 0.875rem var(--sans);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.9rem;
+  color: var(--green);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.slip a .icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  transition: translate 250ms var(--spring);
+}
+
+.slip a:hover .icon {
+  translate: 2px -2px;
+}
+
+/* With enough room, the chat is on the left and passages go beside their answers. chat.js looks at --beside. */
+@container chat (min-width: 72rem) {
+  .turns {
+    --beside: 1;
+  }
+
+  .turns,
+  .ask {
+    --notes: min(25rem, 100cqi - var(--column) - 4.75rem);
+  }
+
+  .turns:has(.turn),
+  .turns:has(.turn) + .ask {
+    --left: calc((100cqi - var(--column) - var(--notes) - 1.75rem) / 2);
+  }
+
+  .turn {
+    display: grid;
+    grid-template: auto auto auto 1fr / minmax(0, 1fr) auto var(--notes);
+    column-gap: 1.75rem;
+    width: calc(var(--column) + 1.75rem + var(--notes));
+    max-width: none;
+  }
+
+  .turn h2 {
+    grid-area: 1 / 1 / auto / span 2;
+  }
+
+  .sheet {
+    grid-area: 2 / 1 / auto / span 2;
+  }
+
+  .turn-after {
+    display: contents;
+  }
+
+  .passages {
+    grid-area: 3 / 1;
+  }
+
+  .copy {
+    grid-area: 3 / 2;
+    align-self: start;
+  }
+
+  .slip {
+    grid-area: 2 / 3 / span 3;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    max-height: max(14rem, 100dvh - 18rem);
+    margin-top: 1rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    animation-name: aside;
+  }
 }
 
 /* The box to ask in */
 
 .ask {
+  padding: 0 1.5rem 0.9rem var(--left);
+  transition: padding-left 400ms var(--ease);
+}
+
+.ask-box {
   display: flex;
   align-items: end;
-  gap: 0.6rem;
-  padding: 0.75rem var(--gutter) 1.25rem;
+  gap: 0.5rem;
+  max-width: var(--column);
+  padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+  border: 1.5px solid var(--edge);
+  border-radius: 24px;
+  background: var(--sheet);
+  box-shadow: var(--shadow);
+  transition:
+    border-color 200ms,
+    box-shadow 200ms;
+  animation: rise 500ms 100ms var(--ease) backwards;
+}
+
+.ask-box:has(textarea:focus) {
+  border-color: var(--green);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--green) 24%, transparent),
+    var(--shadow);
 }
 
 .ask textarea {
@@ -590,18 +1436,14 @@ blockquote {
   min-width: 0;
   min-height: 2.75rem;
   max-height: 35dvh;
-  padding: 0.55rem 0.85rem;
-  border: 1px solid var(--edge);
-  border-radius: 10px;
-  background: var(--paper);
+  padding: 0.6rem 0;
+  border: 0;
+  outline: 0; /* the box around it shows the focus */
+  background: none;
   color: inherit;
   font: inherit;
   resize: none;
   field-sizing: content;
-}
-
-.ask textarea:focus-visible {
-  outline-offset: -1px;
 }
 
 .ask textarea::placeholder {
@@ -609,10 +1451,67 @@ blockquote {
   opacity: 1;
 }
 
-.ask .button {
-  min-width: 5rem;
-  min-height: 2.75rem;
-  border-radius: 10px;
+.round {
+  flex: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--on-green);
+  cursor: pointer;
+  transition:
+    background-color 160ms,
+    opacity 200ms,
+    scale 160ms var(--ease);
+}
+
+.round .icon {
+  stroke-width: 2.4;
+  transition: translate 250ms var(--spring);
+}
+
+.round:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.round:enabled:hover {
+  background: var(--green-strong);
+}
+
+#send:enabled:hover .icon {
+  translate: 0 -2px;
+}
+
+/* A ring that turns while an answer is being written */
+#stop::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 2.5px solid transparent;
+  border-top-color: var(--green);
+  border-radius: 50%;
+  animation: turn 900ms linear infinite;
+}
+
+.ask-hint {
+  max-width: var(--column);
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+kbd {
+  padding: 0.05rem 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--sheet);
+  font: inherit;
 }
 
 /* On top of everything */
@@ -622,38 +1521,74 @@ blockquote {
   inset: 0;
   z-index: 2;
   display: grid;
-  place-items: center;
-  background: color-mix(in srgb, var(--desk) 85%, transparent);
+  padding: 1.25rem;
+  background: color-mix(in srgb, var(--wall) 82%, transparent);
+  color: var(--on-wall);
+  backdrop-filter: blur(6px);
   pointer-events: none;
+  animation: appear 180ms backwards;
+}
+
+.drop > div {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.75rem;
+  border: 3px dashed var(--flag);
+  border-radius: 22px;
+}
+
+.drop .page-art {
+  rotate: -5deg;
+  animation: hover 900ms ease-in-out infinite alternate;
 }
 
 .drop p {
-  padding: 2rem 3.5rem;
-  border: 3px dashed var(--blue);
-  border-radius: 16px;
-  background: var(--paper);
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 dialog {
   max-width: 27rem;
-  padding: 1.5rem;
+  padding: 1.75rem;
   border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--paper);
+  border-radius: 22px;
+  background: var(--sheet);
   color: var(--ink);
-  box-shadow: 0 24px 64px rgb(0 0 0 / 0.3);
+  box-shadow: 0 32px 80px -20px #000000a6;
+}
+
+dialog[open] {
+  animation: pop 320ms var(--spring) backwards;
 }
 
 dialog::backdrop {
-  background: rgb(10 15 25 / 0.5);
+  background: color-mix(in srgb, var(--wall) 62%, transparent);
+  backdrop-filter: blur(4px);
+  animation: appear 200ms backwards;
+}
+
+dialog .icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.7rem;
+  border-radius: 14px;
+  background: var(--bad-tint);
+  color: var(--bad);
 }
 
 dialog h2 {
-  margin-bottom: 0.5rem;
-  font-size: 1.125rem;
+  margin: 0.9rem 0 0.4rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
   overflow-wrap: anywhere;
+}
+
+dialog p {
+  color: var(--ink-soft);
 }
 
 .dialog-buttons {
@@ -663,7 +1598,7 @@ dialog h2 {
   margin-top: 1.5rem;
 }
 
-/* Narrow windows: the documents go above the chat */
+/* Narrow windows: the documents go above the chat, in a row */
 
 @media (max-width: 44rem) {
   body {
@@ -672,24 +1607,346 @@ dialog h2 {
   }
 
   .library {
-    max-height: 34dvh;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 0.75rem 0 0 0.75rem;
+  }
+
+  .library > * {
+    grid-column: 1 / -1;
+    margin-right: 0.75rem;
+  }
+
+  .brand {
+    grid-column: 1;
+    padding: 0;
+  }
+
+  .add {
+    grid-column: 2;
+    min-height: 2.5rem;
+    padding: 0 0.9rem;
+  }
+
+  .library h2 {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .documents {
+    display: flex;
+    gap: 0.5rem;
+    margin-right: 0;
+    padding: 0.75rem 0.75rem 0.75rem 0;
+    overflow: auto hidden;
+    scroll-snap-type: x proximity;
+  }
+
+  .document {
+    flex: none;
+    max-width: 16rem;
+    border-radius: 14px;
+    background: #ffffff14;
+    scroll-snap-align: start;
+  }
+
+  .document:has([aria-current]) {
+    background: var(--desk);
+  }
+
+  .document::before,
+  .document::after {
+    display: none;
+  }
+
+  .document-name {
+    -webkit-line-clamp: 1;
+  }
+
+  .document-state {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .document-remove {
+    margin-right: 0.4rem;
+  }
+
+  .document progress {
+    right: 1rem;
+  }
+
+  .no-documents {
+    display: none !important;
+  }
+
+  .documents:empty {
+    display: block;
+    padding: 0.4rem;
   }
 
   .chat {
-    --gutter: 1rem;
+    --left: 1rem;
+    margin: 0;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .welcome {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .scene {
+    zoom: 0.78;
   }
 
   .chat-header {
-    padding-left: 1rem;
+    padding: 0.75rem 0.5rem 0.4rem 1rem;
+  }
+
+  .turns,
+  .ask {
+    padding-right: 1rem;
+  }
+
+  .sheet {
+    padding: 1rem 1.15rem;
+  }
+
+  .passages {
+    display: contents;
+  }
+
+  .flags {
+    flex: 1 0 100%;
+    min-height: 0;
+    margin: 0 0.9rem;
+  }
+
+  .flag {
+    padding-inline: 0.5rem;
+  }
+
+  .passages h3,
+  .copy {
+    order: 1;
+  }
+
+  .passages h3 {
+    margin-left: 1.15rem;
+  }
+
+  .slip {
+    order: 2;
+  }
+
+  .ask-hint {
+    display: none;
+  }
+}
+
+/* Movement. Each animation starts somewhere else and ends in the normal state, so nothing is lost without it. */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes desk {
+  from {
+    opacity: 0;
+    translate: 1.5rem 0;
+  }
+}
+
+@keyframes shelve {
+  from {
+    opacity: 0;
+    translate: -1.5rem 0;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(3rem) rotate(-9deg);
+  }
+}
+
+@keyframes fan {
+  from {
+    rotate: 0deg;
+    translate: 0 0;
+  }
+}
+
+@keyframes float {
+  to {
+    translate: 0 -0.6rem;
+  }
+}
+
+@keyframes hover {
+  to {
+    translate: 0 -0.75rem;
+  }
+}
+
+@keyframes sweep {
+  from {
+    background-size: 0 100%;
+  }
+}
+
+@keyframes underline {
+  from {
+    background-size: 0 0.34em;
+  }
+}
+
+@keyframes grow {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes aside {
+  from {
+    opacity: 0;
+    translate: -3rem 0;
+  }
+}
+
+@keyframes pull {
+  from {
+    transform: translateX(-110%);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+
+@keyframes send {
+  from {
+    opacity: 0;
+    scale: 0.7;
+    translate: 0 4rem;
+  }
+}
+
+@keyframes drop {
+  from {
+    transform: translateY(-110%);
+  }
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    translate: 0 -0.75rem;
+    clip-path: inset(0 0 100% 0 round 16px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 16px);
+  }
+}
+
+@keyframes search {
+  0%,
+  6% {
+    background-size:
+      0 1.2rem,
+      0 1.2rem,
+      0 1.2rem;
+  }
+  30% {
+    background-size:
+      94% 1.2rem,
+      0 1.2rem,
+      0 1.2rem;
+  }
+  56% {
+    background-size:
+      94% 1.2rem,
+      100% 1.2rem,
+      0 1.2rem;
+  }
+  74%,
+  100% {
+    background-size:
+      94% 1.2rem,
+      100% 1.2rem,
+      62% 1.2rem;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes scan {
+  from {
+    transform: translateY(-1.5rem);
+  }
+  to {
+    transform: translateY(8rem);
+  }
+}
+
+@keyframes turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes blink {
+  to {
+    opacity: 0.2;
+  }
+}
+
+/* Windows' high contrast themes replace colours and remove backgrounds, so edges have to show what things are */
+
+@media (forced-colors: active) {
+  .turn h2,
+  .page-art,
+  .scene-page,
+  .scene-flag,
+  .scene-question {
+    border: 1px solid;
+  }
+
+  .document-open[aria-current] {
+    border: 2px solid Highlight;
+  }
+
+  .slip mark,
+  .scene mark {
+    background: Mark;
+    color: MarkText;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
-  ::after {
+  ::after,
+  ::backdrop {
     animation: none !important;
     transition: none !important;
   }

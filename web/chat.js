@@ -1,7 +1,7 @@
 // The right column: the open document's chat, and the box to ask in.
 import { ask } from "./api.js";
 import { describe } from "./documents.js";
-import { el } from "./dom.js";
+import { el, icon } from "./dom.js";
 import { deleteChat, loadChat, saveChat } from "./store.js";
 import { createTurn } from "./turn.js";
 
@@ -43,12 +43,18 @@ export function createChat({ confirm, onStorageFull }) {
     column.scrollTop = column.scrollHeight;
   }
 
+  /** On a wide screen a passage fits beside its answer, so there the best one is shown without being asked for. */
+  function showBestPassage(view) {
+    if (getComputedStyle(column).getPropertyValue("--beside") === "1") view?.showPassage(true);
+  }
+
   /** Follows the answer as it grows, unless the person has scrolled up to read something. */
   function updateTurn(turn) {
     const view = views.get(turn);
     if (!view) return; // another document is open
     const following = column.scrollHeight - column.scrollTop - column.clientHeight < 80;
     view.update();
+    if (turn.state !== "running") showBestPassage(view);
     if (following) scrollToEnd();
   }
 
@@ -70,26 +76,39 @@ export function createChat({ confirm, onStorageFull }) {
     return view.element;
   }
 
+  /** What is shown instead of a chat. The page in the picture is highlighted further down as indexing goes on. */
   function placeholder(isFirst) {
-    if (shown.status === "failed") return [el("p", {}, shown.error)];
+    const picture = el("div", { className: "page-art" }, el("div", { className: "page-art-read" }));
+    if (shown.status === "failed") return [picture, el("p", { className: "lead" }, shown.error)];
     if (shown.status === "indexing") {
       return [
+        picture,
+        el("p", { className: "lead" }, "Reading the document…"),
         el("p", {}, "You can ask questions as soon as it's done."),
         ...(isFirst ? [el("p", { className: "aside" }, "The first document takes longer, because a 90 MB model has to download once.")] : []),
       ];
     }
+    const tip = (sign, advice, example) =>
+      el("li", { className: sign }, icon(sign), el("div", {}, el("p", {}, advice), el("p", { className: "aside" }, example)));
     return [
-      el("p", {}, `Ask about anything in ${shown.name}.`),
-      el("p", { className: "aside" }, "Questions about the content work best. Naming a section by number, like “section 7”, often misses."),
+      picture,
+      el("p", { className: "lead" }, "Ask about anything in ", el("cite", {}, shown.name), "."),
+      el(
+        "ul",
+        { className: "tips" },
+        tip("check", "Questions about the content work best.", "“How much notice do I have to give?”"),
+        tip("cross", "Naming a section by number often misses.", "“Explain section 7”"),
+      ),
     ];
   }
 
   function renderColumn(isFirst = false) {
     views = new Map();
     const turns = shown.status === "ready" ? turnsOf(shown.id) : [];
-    const content = turns.length ? turns.map(addView) : [el("div", { className: "placeholder" }, ...placeholder(isFirst))];
+    const content = turns.length ? turns.map(addView) : [el("div", { className: `placeholder ${shown.status}` }, ...placeholder(isFirst))];
     column.replaceChildren(...content);
-    scrollToEnd();
+    showBestPassage([...views.values()].at(-1));
+    if (turns.length) scrollToEnd();
   }
 
   function updateControls() {
@@ -113,10 +132,11 @@ export function createChat({ confirm, onStorageFull }) {
       return;
     }
 
+    $("kind").setAttribute("href", `icons.svg#${shown.kind}`);
+    column.style.setProperty("--progress", `${shown.progress}%`);
     $("title").textContent = shown.name;
     $("detail").textContent = shown.status === "failed" ? "" : describe(shown);
     $("question-label").textContent = `Question about ${shown.name}`;
-    box.placeholder = `Ask about ${shown.name}…`;
     if (before?.id !== shown.id) box.value = drafts.get(shown.id) ?? "";
     if (before?.id !== shown.id || before.status !== shown.status) renderColumn(isFirst);
     updateControls();
@@ -168,9 +188,11 @@ export function createChat({ confirm, onStorageFull }) {
     const turns = turnsOf(shown.id);
     turns.push(turn);
     box.value = "";
+    for (const view of views.values()) view.showPassage(false); // they would only make the chat longer
     answer(shown, turn);
     if (turns.length === 1) renderColumn();
     else column.append(addView(turn));
+    views.get(turn).element.classList.add("new");
     scrollToEnd();
   }
 
